@@ -22,7 +22,8 @@ A portable **Agent Skill** that diagnoses and fixes slow or blocked GitHub acces
 1. Go to [Releases](https://github.com/ksw3186/github-access-boost/releases/latest) and download `github-access-boost.zip`.
 2. Unzip it. You get the folder `github-access-boost/`.
 3. **macOS:** double-click **`assets/mac_github_boost.command`** in Finder → one-click setup (see below).
-   - If macOS says "cannot be opened because it is from an unidentified developer": right-click the file → **Open** → **Open**, or run `chmod +x assets/mac_github_boost.command` first.
+   - The Release zip already marks it executable. If you got the files via `git clone`, run `chmod +x assets/mac_github_boost.command` once first.
+   - If macOS says "cannot be opened because it is from an unidentified developer": right-click the file → **Open** → **Open**.
 4. **Windows / Linux:** open a terminal in the folder and run the one-shot command (Python 3.8+ required):
 
 ```bash
@@ -150,7 +151,8 @@ MIT — see [LICENSE](LICENSE).
 
 1. 打开 [最新版 Release](https://github.com/ksw3186/github-access-boost/releases/latest)，下载 `github-access-boost.zip` 并解压。
 2. **Mac 用户**：在 Finder 里双击 **`assets/mac_github_boost.command`**，一键完成全部配置。
-   - 若提示"来自身份不明的开发者"：右键点文件 → **打开** → **打开**；或在终端先执行 `chmod +x assets/mac_github_boost.command`。
+   - Release zip 里已带可执行权限；若是通过 `git clone` 获取，先执行一次 `chmod +x assets/mac_github_boost.command`。
+   - 若提示"来自身份不明的开发者"：右键点文件 → **打开** → **打开**。
 3. **Windows / Linux 用户**：在解压目录打开终端，执行：
 
 ```bash
