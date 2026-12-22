@@ -33,6 +33,8 @@ python scripts/github_boost.py all --yes
 
 Use `python3` instead of `python` on macOS/Linux.
 
+**macOS one-click option:** double-click `assets/mac_github_boost.command` in Finder (or run `bash assets/mac_github_boost.command`). It runs `all --yes`, then disables Chrome/Edge Secure DNS (DoH) so `/etc/hosts` actually takes effect, and prints Safari/verification steps.
+
 ## Workflow Decision Tree
 
 Follow this order. Do not skip diagnosis.
@@ -42,7 +44,8 @@ Follow this order. Do not skip diagnosis.
 3. **Doctor recommends hosts entries?** → Show the user the plan, then run `apply --dry-run` to preview.
 4. **User confirms?** → Run `apply --yes`. On Windows a UAC prompt appears; tell the user to click "Yes".
 5. **Always verify** with `verify`.
-6. **Something went wrong?** → `restore` rolls back hosts from the automatic backup.
+6. **User says "hosts is set but the browser still feels slow"?** → Suspect **browser Secure DNS (DoH)** bypassing the hosts file. Chromium's default "automatic" DoH mode skips system hosts. Disable it (`dns_over_https.mode = "off"`, `async_dns.enabled = false` in Chrome/Edge `Preferences`, after closing the browser), or suggest `assets/mac_github_boost.command` on macOS. Also note that the main site `github.com` is usually already fast — the visible gain is on page assets (images/scripts), not the homepage.
+7. **Something went wrong?** → `restore` rolls back hosts from the automatic backup.
 
 ## Core Concepts (read before acting)
 
@@ -94,6 +97,7 @@ Reference `references/mirrors.md` for the full mirror list, cache-delay caveats,
 - `references/mirrors.md` — mirror list, how to use them, limitations and security notes.
 - `references/troubleshooting.md` — platform-specific elevation, DNS flush commands, and edge cases.
 - `assets/raw_mirror_tool.html` — interactive raw-link converter for end users.
+- `assets/mac_github_boost.command` — macOS double-click one-click setup (hosts + browser DoH off).
 
 ## Safety Rules
 
